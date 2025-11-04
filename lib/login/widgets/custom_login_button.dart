@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 class CustomLoginButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
+  final bool showLoading;
 
-  const CustomLoginButton({super.key, required this.onTap, required this.text});
+  const CustomLoginButton({
+    super.key,
+    required this.onTap,
+    required this.text,
+    required this.showLoading,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +38,9 @@ class CustomLoginButton extends StatelessWidget {
                       color: Color(0xFFC70000),
                       borderRadius: BorderRadius.circular(100),
                     ),
-                    child: Icon(Icons.arrow_right, color: Colors.white),
+                    child: showLoading
+                        ? CircularProgressIndicator(color: Colors.white)
+                        : Icon(Icons.arrow_right, color: Colors.white),
                   ),
                 ],
               ),
